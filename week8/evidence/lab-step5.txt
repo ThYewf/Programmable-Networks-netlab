@@ -1,0 +1,13 @@
+
+=== wifi-good.json ===
+VALID
+
+=== wifi-bad-1.json ===
+libyang err : A secured Wi-Fi network requires a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "wifi-bad-1.json".
+REJECTED
+
+=== wifi-bad-2.json ===
+libyang err : Invalid leafref value "99" - no target instance "/vl:vlans/vl:vlan/vl:id" with the same value. (/example-wifi:wifi/network[ssid='Cafe-Guest']/vlan)
+YANGLINT[E]: Failed to parse input data file "wifi-bad-2.json".
+REJECTED

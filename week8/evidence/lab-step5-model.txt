@@ -1,0 +1,17 @@
+=== Schema check ===
+CLEAN
+
+=== Model tree ===
+module: example-wifi
+  +--rw wifi
+     +--rw network* [ssid]
+        +--rw ssid          string
+        +--rw vlan          -> /vl:vlans/vlan/id
+        +--rw security?     enumeration
+        +--rw passphrase?   string
+        +--rw bands*        enumeration
+        +--rw hidden?       boolean
+        +--ro clients?      uint32
+
+=== Valid Wi-Fi configuration ===
+VALID

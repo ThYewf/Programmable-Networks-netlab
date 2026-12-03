@@ -1,0 +1,26 @@
+=== ietf-ip augmentation ===
+module: ietf-ip
+
+  augment /if:interfaces/if:interface:
+    +--rw ipv4!
+    |  +--rw enabled?      boolean
+    |  +--rw forwarding?   boolean
+    |  +--rw mtu?          uint16
+    |  +--rw address* [ip]
+    |  |  +--rw ip                     inet:ipv4-address-no-zone
+    |  |  +--rw (subnet)
+
+=== Combined interface and IP model ===
+module: ietf-interfaces
+  +--rw interfaces
+     +--rw interface* [name]
+        +--rw ip:ipv4!
+           +--rw ip:address* [ip]
+              +--rw ip:ip                     inet:ipv4-address-no-zone
+              +--rw (ip:subnet)
+              |  +--:(ip:prefix-length)
+              |  |  +--rw ip:prefix-length?   uint8
+              |  +--:(ip:netmask)
+              |     +--rw ip:netmask?         yang:dotted-quad {ipv4-non-contiguous-netmasks}?
+              +--ro ip:origin?                ip-address-origin
+

@@ -1,0 +1,27 @@
+=== Revision 2 schema ===
+CLEAN
+
+=== Revision compatibility ===
+COMPATIBLE
+
+=== Old data against revision 2 ===
+VALID
+
+=== Breaking change: mandatory ===
+scratch/wifi-mandatory/example-wifi.yang:56: error: the mandatory 'true' is illegally added
+BREAKING CHANGE DETECTED
+
+=== Breaking change: removed ===
+scratch/wifi-removed/example-wifi.yang:25: error: the leaf 'hidden', defined at old/example-wifi.yang:65 is illegally removed
+BREAKING CHANGE DETECTED
+
+=== Breaking change: narrowed ===
+ACCEPTED BY PYANG
+=== 10-character passphrase: original model ===
+VALID
+
+=== 10-character passphrase: narrowed model ===
+libyang err : Unsatisfied length - string "abcdefghij" length is not allowed. (/example-wifi:wifi/network[ssid='Staff']/passphrase) (line 28)
+libyang err : A secured Wi-Fi network requires a passphrase. (/example-wifi:wifi/network[ssid='Staff'])
+YANGLINT[E]: Failed to parse input data file "lab-tests/wifi-short-passphrase.json".
+REJECTED
