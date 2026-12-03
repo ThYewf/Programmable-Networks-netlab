@@ -1,0 +1,73 @@
+=== First apply ===
+API ERROR: PUT /api/v1/vlans/60: HTTP 400: <!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 400</p>
+        <p>Message: Bad request syntax ('{"name": "management"}PUT /api/v1/vlans/60 HTTP/1.1').</p>
+        <p>Error code explanation: 400 - Bad request syntax or unsupported method.</p>
+    </body>
+</html>
+
+VALID: intent.yaml
+Planned changes: 12
+  UPDATE VLAN 10: students
+  CREATE VLAN 30: guests
+  CREATE VLAN 40: staff
+  CREATE VLAN 50: iot
+  CREATE VLAN 60: management
+  DELETE VLAN 99
+  CREATE ACL: guests-no-server-ssh
+  CREATE ACL: students-server-https
+  CREATE ACL: staff-server-ssh
+  CREATE ACL: iot-no-management
+  CREATE ACL: management-ping-iot
+  CREATE ACL: students-server-dns
+APPLIED: UPDATE VLAN 10: students
+APPLIED: CREATE VLAN 30: guests
+APPLIED: CREATE VLAN 40: staff
+APPLIED: CREATE VLAN 50: iot
+Rate limited; waiting 1.0s
+
+=== Audit after first apply ===
+{
+    "writes": 4,
+    "items": [
+        {
+            "seq": 1,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/10",
+            "status": 200,
+            "change": "set VLAN 10 students"
+        },
+        {
+            "seq": 2,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/30",
+            "status": 201,
+            "change": "created VLAN 30 guests"
+        },
+        {
+            "seq": 3,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/40",
+            "status": 201,
+            "change": "created VLAN 40 staff"
+        },
+        {
+            "seq": 4,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/50",
+            "status": 201,
+            "change": "created VLAN 50 iot"
+        }
+    ]
+}

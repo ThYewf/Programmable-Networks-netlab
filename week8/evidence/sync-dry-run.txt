@@ -1,0 +1,22 @@
+=== First dry run ===
+VALID: intent.yaml
+Planned changes: 12
+  UPDATE VLAN 10: students
+  CREATE VLAN 30: guests
+  CREATE VLAN 40: staff
+  CREATE VLAN 50: iot
+  CREATE VLAN 60: management
+  DELETE VLAN 99
+  CREATE ACL: guests-no-server-ssh
+  CREATE ACL: students-server-https
+  CREATE ACL: staff-server-ssh
+  CREATE ACL: iot-no-management
+  CREATE ACL: management-ping-iot
+  CREATE ACL: students-server-dns
+DRY RUN: no changes applied
+
+=== Audit after dry run ===
+{
+    "writes": 0,
+    "items": []
+}

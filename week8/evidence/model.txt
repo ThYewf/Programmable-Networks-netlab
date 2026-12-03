@@ -1,0 +1,17 @@
+=== G1 Schema validation ===
+CLEAN
+
+=== G1 Model tree ===
+module: wic2005-intent
+  +--rw intent
+     +--rw student_id_last4    string
+     +--rw vlans* [id]
+     |  +--rw id      uint16
+     |  +--rw name    string
+     +--rw acl* [description]
+        +--rw description    string
+        +--rw action         enumeration
+        +--rw src            student-prefix
+        +--rw dst            student-prefix
+        +--rw protocol?      enumeration
+        +--rw port?          inet:port-number

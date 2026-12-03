@@ -1,0 +1,13 @@
+=== Revision 2 schema check ===
+CLEAN
+
+=== Compatibility check ===
+COMPATIBLE
+
+=== Existing intent against revision 2 ===
+VALID: intent.yaml matches wic2005-intent.yang
+
+=== Breaking change: protocol becomes mandatory ===
+scratch/wic2005-intent.yang:114: error: the default 'any', defined at old/wic2005-intent.yang:116 is illegally removed
+scratch/wic2005-intent.yang:121: error: the mandatory 'true' is illegally added
+BREAKING CHANGE DETECTED

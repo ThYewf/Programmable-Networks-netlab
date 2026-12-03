@@ -1,0 +1,120 @@
+=== Recovery after connection fix ===
+VALID: intent.yaml
+Planned changes: 5
+  CREATE ACL: students-server-https
+  CREATE ACL: staff-server-ssh
+  CREATE ACL: iot-no-management
+  CREATE ACL: management-ping-iot
+  CREATE ACL: students-server-dns
+APPLIED: CREATE ACL: students-server-https
+APPLIED: CREATE ACL: staff-server-ssh
+APPLIED: CREATE ACL: iot-no-management
+Rate limited; waiting 1.0s
+APPLIED: CREATE ACL: management-ping-iot
+APPLIED: CREATE ACL: students-server-dns
+SUCCESS: 5 changes applied
+Convergence verified
+Exit code: 0
+
+=== API audit ===
+{
+    "writes": 12,
+    "items": [
+        {
+            "seq": 1,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/10",
+            "status": 200,
+            "change": "set VLAN 10 students"
+        },
+        {
+            "seq": 2,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/30",
+            "status": 201,
+            "change": "created VLAN 30 guests"
+        },
+        {
+            "seq": 3,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/40",
+            "status": 201,
+            "change": "created VLAN 40 staff"
+        },
+        {
+            "seq": 4,
+            "time": "14:41:22",
+            "method": "PUT",
+            "path": "/api/v1/vlans/50",
+            "status": 201,
+            "change": "created VLAN 50 iot"
+        },
+        {
+            "seq": 5,
+            "time": "14:41:30",
+            "method": "PUT",
+            "path": "/api/v1/vlans/60",
+            "status": 201,
+            "change": "created VLAN 60 management"
+        },
+        {
+            "seq": 6,
+            "time": "14:41:30",
+            "method": "DELETE",
+            "path": "/api/v1/vlans/99",
+            "status": 204,
+            "change": "deleted VLAN 99"
+        },
+        {
+            "seq": 7,
+            "time": "14:41:30",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 1: deny 10.79.30.0/24 \u2192 10.79.20.0/24 tcp/22"
+        },
+        {
+            "seq": 8,
+            "time": "14:43:39",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 2: permit 10.79.10.0/24 \u2192 10.79.20.0/24 tcp/443"
+        },
+        {
+            "seq": 9,
+            "time": "14:43:39",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 3: permit 10.79.40.0/24 \u2192 10.79.20.0/24 tcp/22"
+        },
+        {
+            "seq": 10,
+            "time": "14:43:39",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 4: deny 10.79.50.0/24 \u2192 10.79.60.0/24 any"
+        },
+        {
+            "seq": 11,
+            "time": "14:43:40",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 5: permit 10.79.60.0/24 \u2192 10.79.50.0/24 icmp"
+        },
+        {
+            "seq": 12,
+            "time": "14:43:40",
+            "method": "POST",
+            "path": "/api/v1/acl/entries",
+            "status": 201,
+            "change": "added ACL entry 6: permit 10.79.10.0/24 \u2192 10.79.20.0/24 udp/53"
+        }
+    ]
+}
