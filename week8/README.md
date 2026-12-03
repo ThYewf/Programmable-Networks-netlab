@@ -1,4 +1,4 @@
-# Week 8 - Give Your Intent a Schema
+# Week 8 Assignment — Give your intent a schema
 
 Student ID (last 4 digits): 5879
 Network: 10.79.0.0/16
